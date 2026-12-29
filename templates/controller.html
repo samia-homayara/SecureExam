@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Exam Controller Dashboard</h2>
+
+<p>Welcome, {{ user.username }}.</p>
+
+<div class="card">
+    <div class="card-body">
+
+        <h5>Received Exam Papers</h5>
+
+        {% if papers %}
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Filename</th>
+                    <th>Teacher</th>
+                    <th>Date Submitted</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for paper in papers %}
+                <tr>
+                    <td>{{ paper.filename }}</td>
+                    <td>{{ paper.teacher_name }}</td>
+                    <td>{{ paper.created_at }}</td>
+                    <td>{{ paper.status }}</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('verify_paper', paper_id=paper.id) }}">
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                Decrypt & Verify
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <p>No exam papers received yet.</p>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

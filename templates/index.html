@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero p-5 rounded-4"><h1 class="display-5 fw-bold">SecureExam</h1>
+<p class="lead">Secure examination-paper submission and verification.</p>
+<a class="btn btn-primary btn-lg me-2" href="{{ url_for('register') }}">Create account</a>
+<a class="btn btn-outline-light btn-lg" href="{{ url_for('login') }}">Login</a></section>
+<div class="row g-3 mt-3">{% for role, desc in [('Teacher','Prepare and submit an examination paper.'),('Exam Controller','Receive and verify a submitted paper.'),('Attacker Demo','View the public-facing security demonstration.')] %}
+<div class="col-md-4"><div class="card h-100"><div class="card-body"><h5>{{ role }}</h5><p>{{ desc }}</p></div></div></div>{% endfor %}</div>{% endblock %}

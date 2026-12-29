@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+.env
+.env.*
+!.env.example
+
+# Private cryptographic keys
+*_private_keys.json
+
+# Uploaded and generated files
+uploads/
+*.log
+
+# Local development files
+.vscode/

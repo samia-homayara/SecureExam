@@ -1,0 +1,144 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Attacker Dashboard</h2>
+<p>Welcome, {{ user.username }}.</p>
+
+<div class="alert alert-warning">
+    Educational security demonstration. Real exam private keys
+    and decrypted exam papers are not exposed to this screen.
+</div>
+
+<h4 class="mt-4">Encrypted Exam Paper Information</h4>
+
+{% if papers %}
+    {% for paper in papers %}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5>{{ paper.filename }}</h5>
+
+            <p><strong>Teacher:</strong> {{ paper.teacher_name }}</p>
+            <p><strong>Controller:</strong> {{ paper.controller_name }}</p>
+
+            <p>
+                <strong>Encrypted file size:</strong>
+                {{ paper.encrypted_size }} bytes
+            </p>
+
+            <p><strong>Encrypted paper preview:</strong></p>
+            <textarea class="form-control mb-3" rows="3"
+                      readonly>{{ paper.encrypted_preview }}</textarea>
+
+            <p><strong>Encrypted AES key:</strong></p>
+            <textarea class="form-control mb-3" rows="2"
+                      readonly>{{ paper.encrypted_aes_key }}</textarea>
+
+            <p><strong>Controller RSA public key:</strong></p>
+
+            <p>
+                <strong>Key size:</strong>
+                {{ paper.controller_key_bits }} bits
+            </p>
+
+            <p>
+                <strong>Public exponent:</strong>
+                {{ paper.controller_rsa_e }}
+            </p>
+
+            <textarea class="form-control" rows="3"
+                      readonly>{{ paper.controller_rsa_n }}</textarea>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-info">
+        No encrypted exam papers are available.
+    </div>
+{% endif %}
+
+<hr>
+
+<h4>RSA Security Demonstration</h4>
+
+<div class="card">
+    <div class="card-body">
+
+        <p>
+            This demonstration uses a separate, harmless 48-bit
+            classroom test key. It does not attack the actual
+            examination keys.
+        </p>
+
+        <form method="POST" action="{{ url_for('attacker_demo') }}">
+            <button type="submit" class="btn btn-danger">
+                Try to Break Test Key
+            </button>
+        </form>
+
+        {% if result %}
+        <h5 class="mt-4">Demonstration Result</h5>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Test Key</th>
+                    <th>Key Size</th>
+                    <th>Result</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Weak Test Key</td>
+                    <td>{{ result.key_size }} bits</td>
+
+                    <td>
+                        {% if result.success %}
+                            Successfully recovered
+                        {% else %}
+                            Not recovered
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if result.success %}
+                            <span class="badge bg-success">Broken</span>
+                        {% else %}
+                            <span class="badge bg-danger">Failed</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Real Controller Key</td>
+                    <td>
+                        {% if papers %}
+                            {{ papers[0].controller_key_bits }} bits
+                        {% else %}
+                            Not available
+                        {% endif %}
+                    </td>
+
+                    <td>Not attempted against the real key</td>
+
+                    <td>
+                        <span class="badge bg-success">Secure</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="alert alert-info">
+            The real Controller key was not subjected to a factorization
+            test. This demonstration does not prove its security.
+        </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

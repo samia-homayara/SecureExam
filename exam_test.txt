@@ -1,0 +1,8 @@
+
+SecureExam Test Paper
+
+Question 1: What is cryptography?
+
+Question 2: Explain RSA encryption.
+
+Question 3: What is SHA-256?

@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Teacher Dashboard</h2>
+
+<p>Welcome, {{ user.username }}.</p>
+
+<div class="card">
+    <div class="card-body">
+
+        <h5>Submit Exam Paper</h5>
+
+        <form method="POST"
+              action="{{ url_for('upload_paper') }}"
+              enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label class="form-label">Select Exam Paper</label>
+                <input type="file"
+                       name="paper"
+                       class="form-control"
+                       accept=".pdf,.docx,.txt"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Select Exam Controller</label>
+
+                <select name="receiver" class="form-select" required>
+                    <option value="">Choose Controller</option>
+
+                    {% for controller in controllers %}
+                    <option value="{{ controller.id }}">
+                        {{ controller.username }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Upload Exam Paper
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
